@@ -1,3 +1,180 @@
+# How to edit this site (rsnandini.github.io)
+
+This is the quick guide to where every part of the website lives.
+Edit the file, commit, and push to `master`. GitHub Actions rebuilds and publishes the site in a few minutes.
+Never edit anything inside `_site/`: that folder is generated and gets overwritten on every build.
+
+## Where to change what
+
+| What you want to change | File to edit |
+|---|---|
+| Conferences and workshops (Conferences page) | `_data/conferences.yml` |
+| Conferences page intro text and "Years active" (2017–Present) | `_pages/teaching_talks.md` |
+| Blog page intro text | `_pages/blog.md` |
+| Papers (Publications page, and "selected publications" on the home page) | `_bibliography/papers.bib` |
+| Research page text, research themes, key papers | `_pages/projects.md` |
+| Expertise / research techniques (the cards on the Research page) | `_pages/projects.md`, the `Expertise` section |
+| Project cards and project pages (Ph.D., Project, Master's, Internship) | `_projects/*.md` |
+| CV page | `_data/cv.yml` (the PDF is `assets/pdf/cv_rajnandini.pdf`) |
+| Home page text, photo, address | `_pages/about.md` (photo goes in `assets/img/`) |
+| News items on the home page | `_news/*.md`, one file per item |
+| Blog posts | `_posts/YYYY-MM-DD-title.md` |
+| Name, email, social links (ORCID, Scholar, LinkedIn, ResearchGate) | `_config.yml` |
+| Colours and styling | `_sass/_base.scss`, `_sass/_conferences.scss`, `_sass/_themes.scss` |
+
+Conferences are listed in two places: the Conferences page (`_data/conferences.yml`) and the CV (`_data/cv.yml`, section "Conferences and Presentations"). When you add one, update both.
+
+---
+
+## Conferences: `_data/conferences.yml`
+
+There are two lists, `Conferences` and `Workshops`. Put the newest event at the top. The numbers at the top of the page (events, posters, talks, countries) are counted automatically.
+
+The **Years active** box (currently "2017–Present") is set at the top of `_pages/teaching_talks.md`:
+
+```yaml
+active_from: 2017      # start year
+active_to: Present     # end: "Present", or a year like 2026
+```
+
+If you delete either line, the page uses the earliest or latest year found in `_data/conferences.yml` instead.
+
+```yaml
+    - year: 2026
+      title: APS Global Physics Summit 2026
+      institution: Denver, CO, USA          # city, state, country (or just: Virtual)
+      presentation: Title of your poster or talk   # optional, shown in italics
+      url: https://summit.aps.org/          # optional, makes the title a link
+      award: Best Poster Award              # optional, shown as a gold tag
+      items:
+        - Poster Presented                  # or: Talk Presented / Invited Talk
+```
+
+- **Tags:** `Poster Presented` gives a blue POSTER tag, and `Talk Presented` or `Invited Talk` gives a red TALK tag. With no `items`, the event shows ATTENDEE (or PARTICIPANT under Workshops).
+- **Notes:** any other line under `items` is shown as a note under the event.
+- **Countries:** the country is the last part of `institution` after the final comma. Keep that last part consistent, for example always `USA` and not sometimes `United States`.
+- **Spacing:** YAML is strict about spaces. Copy an existing entry and keep the same indentation, and never use tabs.
+
+---
+
+## Papers: `_bibliography/papers.bib`
+
+Each paper is one BibTeX entry. The easiest way is to export the BibTeX from Google Scholar or the journal, paste it in, and then add the extra fields below.
+
+```bibtex
+@article{sharma2026example,          % unique key: lastnameYEARfirstword
+  title     = {Paper title},
+  author    = {Sharma, Rajnandini and Coauthor, Name},
+  journal   = {Journal Name},
+  year      = {2026},
+  volume    = {12},
+  pages     = {123--130},
+  doi       = {10.1234/abcd.5678},
+  abbr      = {APL},                 % short badge shown next to the paper
+  preview   = {my_figure.png},       % image in assets/img/publication_preview/
+  pdf       = {my_paper.pdf},        % file in assets/pdf/
+  abstract  = {Paper abstract...},
+  bibtex_show = {true},              % shows the "Bib" button
+  selected  = {true},                % also show it on the home page
+  google_scholar_id = {xxxxxxxxxxx}  % shows the citation count
+}
+```
+
+- **Your name in bold:** this happens automatically through `scholar: last_name / first_name` in `_config.yml`.
+- **Preview images:** put them in `assets/img/publication_preview/`. Square-ish images look best.
+- **PDFs:** put them in `assets/pdf/`, and write only the file name in `pdf = {...}`.
+- **Home page:** only papers with `selected = {true}` appear on the home page. Keep it to about 3–5.
+- **Special characters:** in titles and abstracts, put formulas in `\( ... \)`, for example `\(MnSb\)`. Wrap capital letters that must stay capital in braces, for example `{De la Torre}`.
+
+---
+
+## Research page and research techniques: `_pages/projects.md`
+
+The page is written in HTML inside a Markdown file, in four sections:
+
+1. **Current research** (`id="current"`): one `research-theme` block with an image, a title, a meta line (role, place, years), the text, and key paper links.
+2. **Research themes** (`id="themes"`): one `research-theme` block per theme. To add a theme, copy a whole block from `<div class="research-theme">` to its closing `</div>`.
+3. **Expertise** (`id="toolkit"`): the technique cards. To add a technique to a card, add a `<span>` inside its `toolkit-tags`:
+   ```html
+   <div class="toolkit-card">
+     <i class="fas fa-magnet toolkit-icon"></i>
+     <h4>Magnetic &amp; resonance</h4>
+     <div class="toolkit-tags">
+       <span>Broadband FMR</span><span>VSM</span><span>New technique here</span>
+     </div>
+   </div>
+   ```
+   To add a new card, copy a whole `toolkit-card` block. Icons come from [Font Awesome 5](https://fontawesome.com/v5/search?m=free), for example `fas fa-flask` or `fas fa-atom`. Adding `toolkit-highlight` to the class (as on Quantum sensing) gives the card a red accent.
+4. **Research trajectory**: these cards are built automatically from `_projects/`.
+
+Images for the research themes go in `assets/img/publication_preview/`.
+
+## Project cards: `_projects/*.md`
+
+```yaml
+---
+layout: page
+title: Magnetic Thin Films for Spintronics
+description: One-line summary shown on the card
+img: assets/img/projects/Project.png
+importance: 1          # order on the page: 1 comes first
+category: Ph.D.        # must be one of display_categories in _pages/projects.md
+---
+Full project write-up in Markdown...
+```
+
+---
+
+## Blog posts: `_posts/`
+
+Name the file `YYYY-MM-DD-short-title.md`.
+
+```yaml
+---
+layout: post
+title: Spin-Orbit Coupling Explained
+date: 2025-11-02 15:53:00-0400
+description: One-sentence summary shown in the blog list
+categories: magnetism
+tags: spintronics magnetism
+thumbnail: assets/img/blog/my_image.jpg     # optional: your own card picture (overrides the automatic one)
+icon: atom                                  # optional: icon on the card when there is no picture at all (default: magnet)
+redirect: https://notesforphysics.com/...   # optional: link to the full article on another site
+---
+Post text in Markdown...
+```
+
+- **Card pictures are automatic:** for a post with `redirect`, the site build reads the article's preview image (the picture shown when the link is shared) from notesforphysics.com and uses it on the card. This is done by `_plugins/external-post-thumbnail.rb`. To use a different picture, add `thumbnail:`. If the article can't be reached during a build, the card shows the icon instead.
+- **Blog page cards:** the newest post is shown as the large "Latest" card. Cards for posts with `redirect` say "Read on notesforphysics.com" and open in a new tab. Icon names come from [Font Awesome 5](https://fontawesome.com/v5/search?m=free); write them without the `fa-` prefix.
+- **Topic links:** the links at the top of the Blog page are built from each post's `categories`.
+
+## News: `_news/`
+
+Create one small file per item. It shows on the home page under "news".
+
+```yaml
+---
+layout: post
+date: 2026-03-10 09:00:00-0400
+inline: true
+related_posts: false
+---
+Presented a poster at **[APS Global Physics Summit 2026](https://...)**.
+```
+
+---
+
+## Preview the site on your computer (optional)
+
+```bash
+bundle install          # first time only
+bundle exec jekyll serve
+```
+
+Then open http://localhost:4000. The preview updates when you save a file. Changes to `_config.yml` need a restart.
+
+---
+
 # al-folio
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
 [maintainers]: https://img.shields.io/badge/maintainers-4-success.svg 'Number of maintainers'
