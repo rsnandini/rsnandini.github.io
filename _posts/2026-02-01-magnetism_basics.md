@@ -6,6 +6,7 @@ description: A short note on different types of magnetism and its temperature de
 categories: magnetism 
 giscus_comments: true
 related_posts: true
+thumbnail: https://notesforphysics.com/wp-content/uploads/2026/05/magnetism.webp
 redirect: https://notesforphysics.com/magnetism-definition-types-temperature-dependence/
 ---
 
