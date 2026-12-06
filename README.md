@@ -144,7 +144,7 @@ redirect: https://notesforphysics.com/...   # optional: link to the full article
 Post text in Markdown...
 ```
 
-- **Card pictures are automatic:** for a post with `redirect`, the site build reads the article's preview image (the picture shown when the link is shared) from notesforphysics.com and uses it on the card. This is done by `_plugins/external-post-thumbnail.rb`. To use a different picture, add `thumbnail:`. If the article can't be reached during a build, the card shows the icon instead.
+- **Card pictures are automatic:** for a post with `redirect`, the site build reads the article's preview image (the picture shown when the link is shared) from notesforphysics.com and uses it on the card. This is done by `_plugins/external-post-thumbnail.rb`. If the article can't be reached during a build, the card shows the icon instead. notesforphysics.com sometimes refuses GitHub's build servers, so for a reliable picture, copy the image address into the post as `thumbnail:`. To find it, right-click the article's main picture and choose "Copy image address".
 - **Blog page cards:** the newest post is shown as the large "Latest" card. Cards for posts with `redirect` say "Read on notesforphysics.com" and open in a new tab. Icon names come from [Font Awesome 5](https://fontawesome.com/v5/search?m=free); write them without the `fa-` prefix.
 - **Topic links:** the links at the top of the Blog page are built from each post's `categories`.
 
