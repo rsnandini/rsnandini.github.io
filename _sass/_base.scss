@@ -4,8 +4,22 @@
 
 // Typography
 
+// Fonts: Aleo for headings, Roboto for all other text (both loaded from Google Fonts in _includes/head.html)
+$font-heading: "Aleo", Georgia, "Times New Roman", serif;
+$font-text: "Roboto", -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+body,
+.navbar, .btn, button, input, select, textarea, .tooltip, .popover {
+  font-family: $font-text;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.post-title, .card-title, .project-card-title {
+  font-family: $font-heading;
+}
+
 body {
-  font-family: "Roboto", -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   line-height: $line-height-base;
 }
 
@@ -1103,3 +1117,397 @@ nav[data-toggle="toc"] {
     }
   }
 }
+
+// Research page
+.research-page {
+  .research-lede {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    border-left: 3px solid var(--global-theme-color);
+    padding-left: 1rem;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .research-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+
+    a {
+      padding: 0.25rem 1rem;
+      border: 1px solid var(--global-text-color);
+      border-radius: 1rem;
+      color: var(--global-text-color);
+      font-size: 0.9rem;
+
+      &:hover {
+        color: var(--global-theme-color);
+        border-color: var(--global-theme-color);
+        text-decoration: none;
+      }
+    }
+  }
+
+  .research-heading {
+    border-bottom: 1px solid var(--global-divider-color);
+    padding-bottom: 0.3rem;
+    margin: 2.5rem 0 1.5rem;
+    scroll-margin-top: 80px;
+  }
+
+  .research-theme {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    margin-bottom: 2.25rem;
+
+    .research-theme-img {
+      flex: 0 0 200px;
+      max-width: 200px;
+    }
+
+    .research-theme-body {
+      flex: 1;
+      min-width: 0;
+
+      h3 {
+        font-size: 1.25rem;
+        margin-bottom: 0.25rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      flex-direction: column;
+
+      .research-theme-img {
+        flex-basis: auto;
+        max-width: 100%;
+      }
+    }
+  }
+
+  .research-meta {
+    color: var(--global-text-color-light);
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-bottom: 0.6rem;
+  }
+
+  .research-papers {
+    font-size: 0.9rem;
+  }
+
+  .research-more {
+    color: var(--global-text-color-light);
+  }
+
+  .research-toolkit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.1rem;
+
+    .toolkit-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--global-card-bg-color);
+      border: 1px solid var(--global-divider-color);
+      border-top: 3px solid var(--global-theme-color);
+      border-radius: 3px;
+      padding: 1.1rem 1rem 1rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+      // sliding accent bar along the bottom on hover
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 3px;
+        width: 0;
+        background: var(--global-hover-color);
+        transition: width 0.35s ease;
+      }
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+        border-color: var(--global-theme-color);
+
+        &::after {
+          width: 100%;
+        }
+
+        .toolkit-icon {
+          color: var(--global-hover-text-color);
+          background: var(--global-theme-color);
+          transform: rotate(-8deg) scale(1.08);
+        }
+
+        .toolkit-tags span {
+          border-color: var(--global-theme-color);
+        }
+      }
+    }
+
+    .toolkit-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.4rem;
+      height: 2.4rem;
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+      color: var(--global-theme-color);
+      border: 1px solid var(--global-theme-color);
+      border-radius: 3px;
+      transition: all 0.25s ease;
+    }
+
+    h4 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--global-text-color);
+      margin-bottom: 0.6rem;
+    }
+
+    .toolkit-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+
+      span {
+        font-size: 0.8rem;
+        padding: 0.15rem 0.5rem;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 2px;
+        color: var(--global-text-color);
+        transition: all 0.2s ease;
+
+        &:hover {
+          color: var(--global-hover-text-color);
+          background: var(--global-theme-color);
+          border-color: var(--global-theme-color);
+        }
+      }
+    }
+
+    // NV magnetometry card stands out slightly
+    .toolkit-highlight {
+      border-top-color: var(--global-emp-text);
+
+      .toolkit-icon {
+        color: var(--global-emp-text);
+        border-color: var(--global-emp-text);
+      }
+
+      &:hover .toolkit-icon {
+        color: var(--global-hover-text-color);
+        background: var(--global-emp-text);
+      }
+    }
+  }
+
+  // research theme blocks: gentle zoom on images
+  .research-theme-img {
+    overflow: hidden;
+    border-radius: 3px;
+
+    img {
+      transition: transform 0.35s ease;
+    }
+
+    &:hover img {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.research-page .research-papers a {
+  white-space: nowrap;
+  i { font-size: 0.65rem; vertical-align: 0.1rem; opacity: 0.7; }
+}
+
+// Research page: project cards (Ph.D., Project, Master's, Internship)
+.projects .project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.projects .project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--global-text-color);
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-left: 4px solid var(--global-theme-color);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    text-decoration: none;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    border-color: var(--global-theme-color);
+
+    .project-card-img img {
+      transform: scale(1.06);
+    }
+
+    .project-card-title {
+      color: var(--global-theme-color);
+    }
+
+    .project-card-more i {
+      transform: translateX(5px);
+    }
+  }
+}
+
+.projects .project-card-img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--global-divider-color);
+
+  figure {
+    margin: 0;
+    height: 100%;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+}
+
+.projects .project-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.projects .project-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  transition: color 0.2s ease;
+}
+
+.projects .project-card-text {
+  font-size: 0.88rem;
+  color: var(--global-text-color-light);
+  flex: 1;
+  margin-bottom: 0.8rem;
+}
+
+.projects .project-card-more {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--global-theme-color);
+
+  i {
+    font-size: 0.75rem;
+    margin-left: 0.25rem;
+    transition: transform 0.25s ease;
+  }
+}
+
+// small category tag, sitting on the top-left corner of the picture
+.projects .project-badge {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  z-index: 1;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.55rem;
+  color: var(--global-hover-text-color);
+  background: var(--global-theme-color);
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+// Magnetism look (light theme): steel-white page with N/S pole glows
+html:not([data-theme='dark']) body {
+  background-image:
+    radial-gradient(ellipse 70% 45% at 8% 0%, rgba(30, 64, 175, 0.08), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 95% 5%, rgba(200, 16, 46, 0.06), transparent 70%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+// keep cards and boxes crisp white on the tinted background
+html:not([data-theme='dark']) {
+  .research-toolkit .toolkit-card,
+  .projects .project-card {
+    background-color: #ffffff;
+  }
+}
+
+// "bar magnet" accents: red (N) to blue (S)
+$magnet-bar: linear-gradient(90deg, #c8102e 0%, #c8102e 50%, #1e40af 50%, #1e40af 100%);
+$magnet-bar-v: linear-gradient(180deg, #c8102e 0%, #c8102e 50%, #1e40af 50%, #1e40af 100%);
+
+.research-page .research-heading {
+  border-bottom: none;
+  position: relative;
+  padding-bottom: 0.5rem;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--global-divider-color);
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 90px;
+    height: 4px;
+    border-radius: 1px;
+    background: $magnet-bar;
+    z-index: 1;
+  }
+}
+
+.research-page .research-lede {
+  border-left: 4px solid transparent;
+  border-image: $magnet-bar-v 1;
+}
+
+.research-toolkit .toolkit-card {
+  border-top: 1px solid var(--global-divider-color);
+  background-image: $magnet-bar;
+  background-size: 100% 4px;
+  background-repeat: no-repeat;
+  background-position: top;
+}
+
+.projects .project-card {
+  border-left: 1px solid var(--global-divider-color);
+  padding-left: 4px;
+  background-image: $magnet-bar-v;
+  background-size: 4px 100%;
+  background-repeat: no-repeat;
+  background-position: left;
+}
+

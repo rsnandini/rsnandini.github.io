@@ -3,7 +3,7 @@
  ******************************************************************************/
 
 :root {
-  --global-bg-color: #{$white-color};
+  --global-bg-color: #f5f6fa;
   --global-code-bg-color: #{$code-bg-color-light};
   --global-text-color: #{$black-color};
   --global-text-color-light: #{$grey-color};
@@ -17,7 +17,7 @@
   --global-divider-color: #{$grey-color};
   --global-card-bg-color: #{$white-color};
 
-  --global-emp-text: #DF5279;
+  --global-emp-text: #c8102e;
 
   --global-tip-block: #42b983;
   --global-tip-block-bg: #e2f5ec;
@@ -54,8 +54,8 @@ html[data-theme='dark'] {
   --global-code-bg-color: #{$code-bg-color-dark};
   --global-text-color: #C0C0C1;
   --global-text-color-light: #9A9A9B;
-  --global-theme-color: #5B8DEF;
-  --global-hover-color: #8AC4FF;
+  --global-theme-color: #6b8cff;
+  --global-hover-color: #ff6b7a;
   --global-hover-text-color: #{$white-color};
   --global-footer-bg-color: #{$grey-color-light};
   --global-footer-text-color: #{$grey-color-dark};

@@ -66,8 +66,9 @@ This work demonstrated that solution-based methods can produce garnet thin films
 
 ## Collaborative Research
 
-- Visiting Scholar at Northeastern University EQUAL Lab (2024-Present)
-- Postdoctoral Fellow at Howard University Quantum Materials Modeling Lab (2024-Present)
+- Postdoctoral Researcher at Northeastern University EQUAL Lab (2026-Present)
+- Visiting Scholar at Northeastern University EQUAL Lab (2024-2026)
+- Postdoctoral Fellow at Howard University Quantum Materials Modeling Lab (2024-2026)
 
 ## Related Publications
 

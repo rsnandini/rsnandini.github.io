@@ -6,9 +6,17 @@
 - title: Work and Research Experience
   type: time_table
   contents:
+    - title: Postdoctoral Researcher
+      institution: Northeastern University, <a href="https://equal.sites.northeastern.edu/">EQUAL Lab</a>, Boston, MA, USA
+      year: 2026 - Present
+      description:
+        - Postdoctoral researcher at the Department of Physics.
+        - Magnetic anisotropy and magnon dynamics in epitaxial magnetic thin films.
+        - Scanning NV magnetometry and ferromagnetic resonance studies of spin dynamics.
+
     - title: Postdoctoral Fellow
       institution: Howard University, <a href="https://sites.google.com/view/sugatachowdhury/home">QMML Lab</a> Washington DC, USA
-      year: 2024 - Present
+      year: 2024 - 2026
       description:
         - Postdoctoral fellow at the Department of Physics and Astronomy.
         - Identified emergent materials and collaborated to design the projects.
@@ -16,7 +24,7 @@
 
     - title: Visiting Scholar
       institution: Northeastern University, <a href="https://equal.sites.northeastern.edu/">EQUAL Lab</a>, Boston, MA, USA
-      year: 2024 - Present
+      year: 2024 - 2026
       description:
         - Synthesis and characterization of magnetic materials.
         - Performed scanning NV magnetometry experiments.
