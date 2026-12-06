@@ -1,71 +1,80 @@
 ---
 layout: default
 ---
+<!-- _layouts/blog.html : post cards; the newest post is featured on page 1 -->
+{%- comment -%} Topic counts across all posts, for the pill row {%- endcomment -%}
+{%- assign all_topics = "" | split: "" -%}
+{%- for p in site.posts -%}
+  {%- for c in p.categories -%}{%- assign all_topics = all_topics | push: c -%}{%- endfor -%}
+{%- endfor -%}
+{%- assign topics = all_topics | uniq | sort -%}
 
-<!-- _layouts/blog.html -->
 <div class="post">
-
   <header class="post-header">
     <h1 class="post-title">{{ page.title }}</h1>
-    <p class="post-description">{{ page.description }}</p>
+    <p class="post-description">{{ page.description | default: site.blog_description }}</p>
   </header>
 
   <article>
+    <div class="research-page blog-page">
+      {{ content }}
 
-    {% if site.blog_description %}
-    <div class="header-bar">
-      <h3>{{ site.blog_description }}</h3>
-    </div>
-    {% endif %}
+      <nav class="research-nav blog-topics" aria-label="Blog topics">
+        <span class="blog-topics-label"><i class="fas fa-layer-group"></i> {{ site.posts | size }} {% if site.posts.size == 1 %}post{% else %}posts{% endif %}</span>
+        {%- for t in topics %}
+        {%- assign n = 0 -%}
+        {%- for x in all_topics -%}{%- if x == t -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor %}
+        <a href="{{ t | slugify | prepend: '/blog/category/' | relative_url }}">{{ t | capitalize }} <span class="conf-count">{{ n }}</span></a>
+        {%- endfor %}
+      </nav>
 
-    <ul class="post-list">
-      {% for post in paginator.posts %}
-      <li>
-        <h3>
-          {% if post.redirect %}
-            <a class="post-title" href="{{ post.redirect }}" target="_blank" rel="noopener noreferrer">{{ post.title }}</a>
-          {% else %}
-            <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-          {% endif %}
-        </h3>
-        <p class="post-meta">
-          {{ post.date | date: '%B %d, %Y' }}
-          {% if post.external_source %}
-          <a href="{{ post.external_source }}" target="_blank">[{% if post.external_source contains "arxiv" %}arXiv{% else %}HTML{% endif %}]</a>
-          {% endif %}
-        </p>
-        <p>{{ post.description }}</p>
-        <p class="post-tags">
-          {% if post.tags != empty %}
-          <a href="{{ post.url | relative_url }}"><i class="fas fa-tags fa-sm"></i></a>
-            {% for tag in post.tags %}
-            <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">
-              <i class="fas fa-hashtag fa-sm"></i> {{ tag }}</a>
-              {% unless forloop.last %}
-                &nbsp;
-              {% endunless %}
-              {% endfor %}
-          {% endif %}
+      <div class="blog-grid">
+        {%- for post in paginator.posts %}
+        {%- assign featured = false -%}
+        {%- if forloop.first and paginator.page == 1 -%}{%- assign featured = true -%}{%- endif -%}
+        {%- if post.redirect -%}
+          {%- assign href = post.redirect -%}
+          {%- assign host = post.redirect | split: "//" | last | split: "/" | first | remove: "www." -%}
+        {%- else -%}
+          {%- assign href = post.url | relative_url -%}
+          {%- assign host = nil -%}
+        {%- endif -%}
+        {%- assign words = post.content | strip_html | number_of_words -%}
+        {%- assign minutes = words | divided_by: 200 | at_least: 1 -%}
 
-          {% if post.categories != empty %}
-          <a href="{{ post.url | relative_url }}"><i class="fas fa-folder-open fa-sm"></i></a>
-            {% for category in post.categories %}
-            <a href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}">
-              <i class="fas fa-tag fa-sm"></i> {{ category }}</a>
-              {% unless forloop.last %}
-                &nbsp;
-              {% endunless %}
-              {% endfor %}
-          {% endif %}
-        </p>
-      </li>
+        <a class="blog-card{% if featured %} blog-card-featured{% endif %}" href="{{ href }}"{% if host %} target="_blank" rel="noopener"{% endif %}>
+          <div class="blog-card-visual">
+            {%- if post.thumbnail %}
+            <img src="{{ post.thumbnail | relative_url }}" alt="" loading="lazy">
+            {%- else %}
+            <i class="fas fa-{{ post.icon | default: 'magnet' }} blog-card-icon" aria-hidden="true"></i>
+            {%- endif %}
+            {%- if featured %}<span class="blog-card-flag">Latest</span>{% endif %}
+          </div>
+          <div class="blog-card-body">
+            <p class="blog-card-meta">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+              {%- for c in post.categories %}<span class="blog-card-topic">{{ c }}</span>{% endfor -%}
+            </p>
+            <h2 class="blog-card-title">{{ post.title }}</h2>
+            {%- if post.description %}
+            <p class="blog-card-text">{{ post.description }}</p>
+            {%- endif %}
+            <span class="blog-card-more">
+              {%- if host -%}
+              Read on {{ host }} <i class="fas fa-external-link-alt"></i>
+              {%- else -%}
+              Read post · {{ minutes }} min <i class="fas fa-arrow-right"></i>
+              {%- endif -%}
+            </span>
+          </div>
+        </a>
+        {%- endfor %}
+      </div>
 
-      {% endfor %}
-    </ul>
+      {% include pagination.html %}
 
-    {% include pagination.html %}
-
-    {%- if page.social %}
+      {%- if page.social %}
       <div class="social mt-5">
         <div class="contact-icons">
           {% include social.html %}
@@ -74,8 +83,7 @@ layout: default
           {{ site.contact_note }}
         </div>
       </div>
-    {%- endif %}
-
+      {%- endif %}
+    </div>
   </article>
-
 </div>

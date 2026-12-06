@@ -1,6 +1,20 @@
+# Each event needs: year, title, institution (the place, or "Virtual").
+# Optional:
+#   items:         - Poster Presented / Talk Presented / Invited Talk (shown as a coloured tag);
+#                    any other line is shown as a note under the event
+#   presentation:  title of your poster or talk (shown in italics)
+#   url:           link to the conference website
+#   award:         e.g. "Best Poster Award" (shown as a gold tag)
+# Newest first. The counts at the top of the page are worked out automatically.
+
 - title: Conferences
   type: time_table
   contents:
+    - year: 2025
+      title: APS Conference for Graduate Women and Gender Minorities in Physics
+      institution: Washington D.C., USA
+      items:
+   
     - year: 2025
       title: APS Global Physics Summit 2025
       institution: Anaheim, CA, USA

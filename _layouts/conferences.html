@@ -1,111 +1,129 @@
 ---
 layout: default
 ---
-<!-- _layouts/conferences.html -->
-        <div class="post">
+<!-- _layouts/conferences.html : timeline built from _data/conferences.yml -->
+{%- comment -%} Counts for the summary strip, worked out from the data so they never go stale {%- endcomment -%}
+{%- assign n_events = 0 -%}
+{%- assign n_posters = 0 -%}
+{%- assign n_talks = 0 -%}
+{%- assign countries = "" | split: "" -%}
+{%- assign years = "" | split: "" -%}
+{%- for section in site.data.conferences -%}
+  {%- for ev in section.contents -%}
+    {%- assign n_events = n_events | plus: 1 -%}
+    {%- assign joined = ev.items | join: " " | downcase -%}
+    {%- if joined contains "poster" -%}{%- assign n_posters = n_posters | plus: 1 -%}{%- endif -%}
+    {%- if joined contains "talk" -%}{%- assign n_talks = n_talks | plus: 1 -%}{%- endif -%}
+    {%- assign place = ev.institution | downcase | strip -%}
+    {%- if place != "virtual" and place != "online" and ev.institution -%}
+      {%- assign country = ev.institution | split: "," | last | strip -%}
+      {%- assign countries = countries | push: country -%}
+    {%- endif -%}
+    {%- assign years = years | push: ev.year -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign countries = countries | uniq -%}
+{%- assign years = years | sort -%}
 
-          <header class="post-header">
-            <h1 class="post-title">{{ page.title }}</h1>
-            <p class="post-description">{{ page.description }}</p>
-          </header>
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-description">{{ page.description }}</p>
+  </header>
 
-          <article>
-            <div class="cv-container">
-              <!-- Mobile TOC Toggle Button -->
-              <button class="cv-toc-toggle" id="tocToggle">
-                <i class="fas fa-bars"></i> Table of Contents
-              </button>
+  <article>
+    <div class="research-page conf-page">
+      {{ content }}
 
-              <!-- Table of Contents Sidebar -->
-              <nav class="cv-toc" id="cvToc">
-                <ul class="cv-toc-list">
-                  {% for entry in site.data.conferences %}
-                    <li class="cv-toc-item">
-                      <a href="#{{ entry.title | slugify }}" class="cv-toc-link">{{ entry.title }}</a>
-                    </li>
-                  {% endfor %}
-                </ul>
-              </nav>
+      <div class="conf-stats">
+        <div class="conf-stat"><span class="conf-stat-num">{{ n_events }}</span><span class="conf-stat-label">Events</span></div>
+        <div class="conf-stat"><span class="conf-stat-num">{{ n_posters }}</span><span class="conf-stat-label">Posters</span></div>
+        <div class="conf-stat"><span class="conf-stat-num">{{ n_talks }}</span><span class="conf-stat-label">{% if n_talks == 1 %}Talk{% else %}Talks{% endif %}</span></div>
+        <div class="conf-stat"><span class="conf-stat-num">{{ countries | size }}</span><span class="conf-stat-label">Countries</span></div>
+        <div class="conf-stat"><span class="conf-stat-num">{{ page.active_from | default: years.first }}–{{ page.active_to | default: years.last }}</span><span class="conf-stat-label">Years active</span></div>
+      </div>
 
-              <!-- CV Content -->
-              <div class="cv">
-                {% for entry in site.data.conferences %}
-                  <div class="card mt-3 p-3" id="{{ entry.title | slugify }}">
-                    <h3 class="card-title font-weight-medium">{{ entry.title }}</h3>
-                    <div>
-                    {% if entry.type == "list" %}
-                      {% include cv/list.html %}
-                    {% elsif entry.type == "map" %}
-                      {% include cv/map.html %}
-                    {% elsif entry.type == "nested_list" %}
-                      {% include cv/nested_list.html %}
-                    {% elsif entry.type == "time_table" %}
-                     {% include cv/time_table.html %}
-                    {% else %}
-                      {{ entry.contents }}
-                    {% endif %}
-                    </div>
-                  </div>
-                {% endfor %}
+      <nav class="research-nav">
+        {%- for section in site.data.conferences %}
+        <a href="#{{ section.title | slugify }}">{{ section.title }} <span class="conf-count">{{ section.contents | size }}</span></a>
+        {%- endfor %}
+      </nav>
 
-                {%- if page.social %}
-                  <div class="social mt-5">
-                    <div class="contact-icons">
-                      {% include social.html %}
-                    </div>
-                    <div class="contact-note">
-                      {{ site.contact_note }}
-                    </div>
-                  </div>
-                {%- endif %}
-              </div>
-            </article>
+      {%- for section in site.data.conferences %}
+      <h2 id="{{ section.title | slugify }}" class="research-heading">{{ section.title }}</h2>
+      <ol class="conf-timeline">
+        {%- assign prev_year = nil -%}
+        {%- for ev in section.contents -%}
+          {%- assign place = ev.institution | downcase | strip -%}
+          {%- assign is_virtual = false -%}
+          {%- if place == "virtual" or place == "online" -%}{%- assign is_virtual = true -%}{%- endif -%}
+          {%- assign presented = false -%}
+        <li class="conf-item{% if ev.year == prev_year %} conf-item-same-year{% endif %}">
+          <div class="conf-year">{% if ev.year != prev_year %}<time>{{ ev.year }}</time>{% endif %}</div>
+          <div class="conf-card">
+            <div class="conf-tags">
+              {%- for item in ev.items -%}
+                {%- assign it = item | downcase -%}
+                {%- if it contains "poster" -%}
+                  {%- assign presented = true %}
+              <span class="conf-tag conf-tag-poster"><i class="fas fa-chalkboard"></i> Poster</span>
+                {%- elsif it contains "talk" or it contains "oral" or it contains "invited" -%}
+                  {%- assign presented = true %}
+              <span class="conf-tag conf-tag-talk"><i class="fas fa-microphone"></i> {% if it contains "invited" %}Invited talk{% else %}Talk{% endif %}</span>
+                {%- endif -%}
+              {%- endfor -%}
+              {%- unless presented %}
+              <span class="conf-tag"><i class="fas fa-user-check"></i> {% if section.title contains "Workshop" %}Participant{% else %}Attendee{% endif %}</span>
+              {%- endunless -%}
+              {%- if ev.award %}
+              <span class="conf-tag conf-tag-award"><i class="fas fa-award"></i> {{ ev.award }}</span>
+              {%- endif %}
+            </div>
 
+            <h3 class="conf-title">
+              {%- if ev.url -%}
+              <a href="{{ ev.url }}" target="_blank" rel="noopener">{{ ev.title }} <i class="fas fa-external-link-alt"></i></a>
+              {%- else -%}
+              {{ ev.title }}
+              {%- endif -%}
+            </h3>
+
+            <p class="conf-place">
+              {%- if is_virtual -%}
+              <i class="fas fa-globe"></i> Virtual
+              {%- else -%}
+              <i class="fas fa-map-marker-alt"></i> {{ ev.institution }}
+              {%- endif -%}
+            </p>
+
+            {%- if ev.presentation %}
+            <p class="conf-presentation">“{{ ev.presentation }}”</p>
+            {%- endif %}
+
+            {%- comment -%} Any item that isn't a poster/talk marker is shown as a note {%- endcomment -%}
+            {%- for item in ev.items -%}
+              {%- assign it = item | downcase -%}
+              {%- unless it contains "poster" or it contains "talk" or it contains "oral" or it contains "invited" %}
+            <p class="conf-note">{{ item }}</p>
+              {%- endunless -%}
+            {%- endfor %}
+          </div>
+        </li>
+          {%- assign prev_year = ev.year -%}
+        {%- endfor %}
+      </ol>
+      {%- endfor %}
+
+      {%- if page.social %}
+      <div class="social mt-5">
+        <div class="contact-icons">
+          {% include social.html %}
         </div>
-
-        <script>
-          document.addEventListener('DOMContentLoaded', function() {
-            const tocLinks = document.querySelectorAll('.cv-toc-link');
-            const sections = document.querySelectorAll('.cv .card[id]');
-            const tocToggle = document.getElementById('tocToggle');
-            const cvToc = document.getElementById('cvToc');
-
-            // Mobile TOC toggle
-            if (tocToggle) {
-              tocToggle.addEventListener('click', function() {
-                cvToc.classList.toggle('active');
-              });
-
-              // Close TOC when a link is clicked on mobile
-              tocLinks.forEach(link => {
-                link.addEventListener('click', function() {
-                  if (window.innerWidth <= 768) {
-                    cvToc.classList.remove('active');
-                  }
-                });
-              });
-            }
-
-            // Highlight active section on scroll
-            function highlightTOC() {
-              let current = '';
-              sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (window.pageYOffset >= sectionTop - 100) {
-                  current = section.getAttribute('id');
-                }
-              });
-
-              tocLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === '#' + current) {
-                  link.classList.add('active');
-                }
-              });
-            }
-
-            window.addEventListener('scroll', highlightTOC);
-            highlightTOC(); // Initial highlight
-          });
-        </script>
+        <div class="contact-note">
+          {{ site.contact_note }}
+        </div>
+      </div>
+      {%- endif %}
+    </div>
+  </article>
+</div>

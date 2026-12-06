@@ -1,0 +1,218 @@
+// Blog page: topic pills + post cards (newest post featured on page 1)
+// Builds on the .research-page styles (lede, pill nav) in _base.scss.
+
+.blog-page {
+  .blog-topics {
+    align-items: center;
+
+    .blog-topics-label {
+      margin-right: 0.25rem;
+      font-size: 0.85rem;
+      color: var(--global-text-color-light);
+
+      i {
+        margin-right: 0.2rem;
+      }
+    }
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  // ---------- card ----------
+  .blog-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    color: var(--global-text-color);
+    background: var(--global-card-bg-color);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 3px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: none;
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      border-color: var(--global-theme-color);
+
+      .blog-card-title {
+        color: var(--global-theme-color);
+      }
+
+      .blog-card-visual img {
+        transform: scale(1.06);
+      }
+
+      .blog-card-icon {
+        transform: rotate(-12deg) scale(1.1);
+      }
+
+      .blog-card-more i {
+        transform: translateX(4px);
+      }
+    }
+  }
+
+  // picture area: the post's thumbnail, or a red/blue "bar magnet" panel with an icon
+  .blog-card-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 7;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 25% 50%, rgba(255, 255, 255, 0.18), transparent 55%),
+      linear-gradient(110deg, #c8102e 0%, #7a1f5c 48%, #1e40af 100%);
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+  }
+
+  .blog-card-icon {
+    font-size: 2.4rem;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease;
+  }
+
+  .blog-card-flag {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.6rem;
+    z-index: 1;
+    padding: 0.15rem 0.55rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #1e40af;
+    background: #ffffff;
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  }
+
+  .blog-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1rem 1.1rem 1.1rem;
+  }
+
+  .blog-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--global-text-color-light);
+  }
+
+  .blog-card-topic {
+    padding: 0 0.45rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 2px;
+  }
+
+  .blog-card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+    transition: color 0.2s ease;
+  }
+
+  .blog-card-text {
+    flex: 1;
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+    color: var(--global-text-color-light);
+  }
+
+  .blog-card-more {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--global-theme-color);
+
+    i {
+      font-size: 0.7rem;
+      margin-left: 0.25rem;
+      transition: transform 0.25s ease;
+    }
+  }
+
+  // ---------- featured (newest) post: full width, picture on the left ----------
+  .blog-card-featured {
+    grid-column: 1 / -1;
+    flex-direction: row;
+
+    .blog-card-visual {
+      flex: 0 0 40%;
+      aspect-ratio: auto;
+      min-height: 210px;
+    }
+
+    .blog-card-icon {
+      font-size: 3.6rem;
+    }
+
+    .blog-card-body {
+      padding: 1.4rem 1.5rem;
+      justify-content: center;
+    }
+
+    .blog-card-title {
+      font-size: 1.4rem;
+    }
+
+    .blog-card-text {
+      flex: 0 0 auto;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 640px) {
+      flex-direction: column;
+
+      .blog-card-visual {
+        flex-basis: auto;
+        aspect-ratio: 16 / 7;
+        min-height: 0;
+      }
+
+      .blog-card-title {
+        font-size: 1.2rem;
+      }
+    }
+  }
+}
+
+// keep cards crisp white on the tinted light-theme background
+html:not([data-theme='dark']) .blog-page .blog-card {
+  background-color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-page .blog-card,
+  .blog-page .blog-card * {
+    transition: none !important;
+  }
+}
